@@ -1,0 +1,342 @@
+/* ============================================
+   TOKEN WARNA & TIPOGRAFI - DARK THEME
+   ============================================ */
+:root{
+  --bg: #14171C;            /* latar belakang gelap */
+  --surface: #1C2127;       /* permukaan panel */
+  --surface-alt: #20262E;   /* permukaan kartu kecil */
+  --line: #2C333C;          /* garis pembatas */
+  --ink: #EAEDF0;           /* teks utama (terang) */
+  --ink-soft: #8B95A1;      /* teks sekunder (abu) */
+  --accent: #4ADE80;        /* hijau neon - status "hadir/fokus" */
+  --warn: #FBBF24;          /* kuning - status AFK */
+  --danger: #F87171;        /* merah - pelanggaran tab */
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+body{
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+/* ============================================
+   BAR ATAS
+   ============================================ */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{
+  width: 32px; height:32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #0E1411;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  display:flex; align-items:center; justify-content:center;
+}
+.brand-name{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+/* status pill - signature element versi ini */
+.status-pill{
+  display:flex; align-items:center; gap:8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  transition: border-color .2s ease, color .2s ease;
+}
+.status-dot{
+  width: 8px; height:8px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: relative;
+}
+.status-dot::after{
+  content:'';
+  position:absolute; inset:0;
+  border-radius:50%;
+  background: inherit;
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse{
+  0%   { transform: scale(1);   opacity:.8; }
+  100% { transform: scale(2.8); opacity:0; }
+}
+.status-pill.warn{ border-color: var(--warn); color: var(--warn); }
+.status-pill.warn .status-dot{ background: var(--warn); }
+.status-pill.danger{ border-color: var(--danger); color: var(--danger); }
+.status-pill.danger .status-dot{ background: var(--danger); }
+
+/* ============================================
+   LAYOUT UTAMA
+   ============================================ */
+.wrap{
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.panel{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px;
+}
+
+.tag{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+h1{
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+h2{ font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+h3{ font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+
+.desc{ color: var(--ink-soft); font-size: 14.5px; margin-bottom: 8px; }
+
+/* ============================================
+   HALAMAN MULAI
+   ============================================ */
+.field{ margin-top: 20px; }
+.field label{
+  display:block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.field input{
+  width:100%;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-family: var(--font-body);
+}
+.field input::placeholder{ color: #5B6470; }
+.field input:focus{ outline:none; border-color: var(--accent); }
+
+.btn{
+  margin-top: 24px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #0E1411;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: opacity .15s ease, transform .12s ease;
+}
+.btn:hover{ opacity: 0.85; }
+.btn:active{ transform: scale(0.98); }
+
+.btn.ghost{
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn.ghost:hover{ background: var(--surface-alt); opacity:1; }
+
+.rules{
+  list-style:none;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.rules li{
+  padding-left: 18px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.rules li::before{
+  content:'•';
+  position:absolute; left:0;
+  color: var(--accent);
+}
+
+/* ============================================
+   HALAMAN UJIAN
+   ============================================ */
+.exam-head{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  margin-bottom: 26px;
+}
+.dots{ display:flex; gap:8px; }
+.dot{
+  width: 22px; height:6px;
+  border-radius: 99px;
+  background: var(--line);
+  transition: background .2s ease;
+}
+.dot.active{ background: var(--accent); }
+.dot.done{ background: var(--ink-soft); }
+
+.timer{
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+.timer.paused{ color: var(--warn); border-color: var(--warn); }
+
+.question-text{ margin-bottom: 22px; line-height: 1.5; }
+
+.options{ display:flex; flex-direction:column; gap: 10px; }
+.option{
+  display:flex; align-items:center; gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color .12s ease, background .12s ease;
+}
+.option:hover{ border-color: var(--accent); }
+.option.selected{ border-color: var(--accent); background: rgba(74,222,128,0.08); }
+.option-letter{
+  width: 24px; height:24px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-mono); font-size: 11px; font-weight:600;
+  color: var(--ink-soft);
+  flex-shrink:0;
+}
+.option.selected .option-letter{
+  border-color: var(--accent); color: var(--accent); background: var(--surface);
+}
+
+.nav-row{ display:flex; gap:12px; margin-top: 28px; }
+.nav-row .btn{ margin-top: 0; }
+
+/* ============================================
+   OVERLAY
+   ============================================ */
+.overlay{
+  position: fixed; inset:0;
+  background: rgba(0,0,0,0.6);
+  display:none;
+  align-items:center; justify-content:center;
+  z-index: 100;
+  padding: 24px;
+}
+.overlay.show{ display:flex; }
+.overlay-card{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  max-width: 380px;
+  text-align:center;
+}
+.overlay-icon{
+  width: 44px; height:44px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-mono);
+  font-weight:700; font-size: 18px;
+  margin: 0 auto 14px;
+}
+.overlay-card h3{ margin-bottom: 8px; }
+.overlay-card p{ font-size: 13.5px; color: var(--ink-soft); margin-bottom: 18px; }
+
+/* ============================================
+   HALAMAN HASIL
+   ============================================ */
+.score-box{
+  text-align:center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.score-num{
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.score-label{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.stat-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.stat-card{
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.stat-num{ font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
+.stat-label{ font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+.log-title{ margin-bottom: 10px; }
+.log-list{
+  list-style:none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-height: 180px;
+  overflow-y:auto;
+  margin-bottom: 22px;
+}
+.log-list li{
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.log-list li:last-child{ border-bottom:none; }
+.log-list li .time{ color: var(--ink); font-weight:600; margin-right:8px; }
+
+.hidden{ display:none !important; }

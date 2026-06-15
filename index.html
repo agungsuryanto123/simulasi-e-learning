@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusCheck | Mini Online Exam</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================
+     BAR ATAS - selalu tampil, berisi judul & status presence
+     (Signature element versi ini: dot status di pojok kanan bar)
+     ============================================ -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">FC</span>
+    <span class="brand-name">FocusCheck</span>
+  </div>
+  <div class="status-pill hidden" id="presenceBadge">
+    <span class="status-dot"></span>
+    <span id="presenceText">Hadir</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================================
+       HALAMAN 1: MULAI UJIAN
+       ============================================ -->
+  <section class="panel" id="startScreen">
+    <p class="tag">Sistem Pengawasan Pervasif</p>
+    <h1>Mini Online Exam</h1>
+    <p class="desc">
+      Selama ujian berlangsung, sistem memantau perpindahan tab browser dan
+      aktivitas mouse/keyboard kamu secara otomatis.
+    </p>
+
+    <div class="field">
+      <label for="nameInput">Nama Lengkap</label>
+      <input type="text" id="nameInput" placeholder="Tulis nama kamu">
+    </div>
+    <div class="field">
+      <label for="nimInput">NIM</label>
+      <input type="text" id="nimInput" placeholder="Tulis NIM kamu">
+    </div>
+
+    <button class="btn" id="startBtn">Mulai Ujian →</button>
+
+    <ul class="rules">
+      <li>Jangan pindah tab browser selama ujian berlangsung.</li>
+      <li>Tetap gerakkan mouse / ketik agar tidak dianggap AFK.</li>
+      <li>Total 5 soal, waktu pengerjaan 5 menit.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================
+       HALAMAN 2: UJIAN
+       ============================================ -->
+  <section class="panel hidden" id="examScreen">
+    <div class="exam-head">
+      <div class="dots" id="dotsContainer"></div>
+      <div class="timer" id="timerDisplay">05:00</div>
+    </div>
+
+    <h2 class="question-text" id="questionText">-</h2>
+    <div class="options" id="optionsContainer"></div>
+
+    <div class="nav-row">
+      <button class="btn ghost hidden" id="prevBtn">← Sebelumnya</button>
+      <button class="btn" id="nextBtn">Selanjutnya →</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HALAMAN 3: HASIL
+       ============================================ -->
+  <section class="panel hidden" id="resultScreen">
+    <p class="tag">Hasil Ujian</p>
+    <div class="score-box">
+      <div class="score-num" id="scoreNum">0/5</div>
+      <div class="score-label">Jawaban Benar</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num" id="tabSwitchCount">0</div>
+        <div class="stat-label">Perpindahan Tab</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="afkTotalTime">0s</div>
+        <div class="stat-label">Total Waktu AFK</div>
+      </div>
+    </div>
+
+    <h3 class="log-title">Riwayat Aktivitas</h3>
+    <ul class="log-list" id="logList"></ul>
+
+    <button class="btn" id="restartBtn">Ulangi Ujian</button>
+  </section>
+
+</main>
+
+<!-- ============================================
+     OVERLAY: PERINGATAN PINDAH TAB
+     ============================================ -->
+<div class="overlay" id="tabWarningOverlay">
+  <div class="overlay-card">
+    <div class="overlay-icon">!</div>
+    <h3>Kamu meninggalkan halaman ujian</h3>
+    <p id="tabWarningText">Perpindahan tab tercatat dalam riwayat aktivitas.</p>
+    <button class="btn" id="tabWarningClose">Lanjutkan</button>
+  </div>
+</div>
+
+<!-- ============================================
+     OVERLAY: UJIAN DIKUNCI
+     ============================================ -->
+<div class="overlay" id="lockOverlay">
+  <div class="overlay-card">
+    <div class="overlay-icon">×</div>
+    <h3>Ujian Terkunci</h3>
+    <p>Batas maksimal perpindahan tab telah terlampaui. Ujian dihentikan dan jawaban saat ini akan dinilai.</p>
+    <button class="btn" id="lockOverlayClose">Lihat Hasil</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
